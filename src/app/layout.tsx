@@ -5,11 +5,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Japanese Language Classes in Bhaktapur | NipponBashi",
+    default: "NipponBashi | Your Bridge from Nepal to Japan",
     template: "%s | NipponBashi",
   },
   description:
-    "Learn Japanese in Suryabinayak, Bhaktapur. Explore NipponBashi JLPT N5, N4 and N3 language courses and focused JLPT preparation.",
+    "Begin your Japan journey with NipponBashi in Bhaktapur. Explore JLPT N5–N3 Japanese courses, exam preparation, culture, and study and career pathway enquiries.",
   keywords: [
     "Japanese language institute Bhaktapur",
     "Japanese classes Bhaktapur",
@@ -18,16 +18,16 @@ export const metadata: Metadata = {
     "NipponBashi",
   ],
   openGraph: {
-    title: "Japanese Language Classes in Bhaktapur | NipponBashi",
+    title: "NipponBashi | Your Bridge from Nepal to Japan",
     description:
-      "Explore JLPT N5, N4 and N3 Japanese language courses and focused JLPT preparation at NipponBashi in Bhaktapur.",
+      "A language. A connection. A new beginning. Discover Japanese courses and explore your next step towards Japan with NipponBashi in Bhaktapur.",
     url: "https://www.nipponbashi.com.np/",
     images: [
       {
-        url: "/logo.jpeg",
-        width: 1600,
-        height: 769,
-        alt: "NipponBashi Japanese Language Institute",
+        url: "/images/kyoto.jpg",
+        width: 1100,
+        height: 734,
+        alt: "Discover your next chapter in Japan with NipponBashi",
       },
     ],
     siteName: "NipponBashi",
@@ -35,10 +35,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Japanese Language Classes in Bhaktapur | NipponBashi",
+    title: "NipponBashi | Your Bridge from Nepal to Japan",
     description:
       "Explore JLPT N5, N4 and N3 Japanese language courses and focused JLPT preparation in Bhaktapur.",
-    images: ["/logo.jpeg"],
+    images: ["/images/kyoto.jpg"],
   },
   metadataBase: new URL("https://www.nipponbashi.com.np"),
   robots: {
@@ -69,13 +69,10 @@ const organizationSchema = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className="antialiased"
-    >
+    <html lang="en" className="antialiased">
       <head>
         <link
-          href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@500;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;650;700;750;800&family=Noto+Serif+JP:wght@400;500&display=swap"
           rel="stylesheet"
         />
       </head>

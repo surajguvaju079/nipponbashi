@@ -1,71 +1,167 @@
+"use client";
+import { useRef, useState } from "react";
 import {
   japaneseLanguageCourses,
   preparationCourses,
   type Course,
 } from "@/data/courses";
-
-function CourseCard({ course }: { course: Course }) {
+import { Icon } from "./Icon";
+export function Courses({ onEnquire }: { onEnquire: (topic: string) => void }) {
+  const [tab, setTab] = useState("language");
+  const [selected, setSelected] = useState<Course | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const courses =
+    tab === "language" ? japaneseLanguageCourses : preparationCourses;
+  const showCourse = (course: Course) => {
+    setSelected(course);
+    dialog.current?.showModal();
+  };
   return (
-    <article className="course-card">
-      <p className="course-level">{course.level}</p>
-      <h3>{course.title}</h3>
-      <div className="course-audience">
-        <span>For</span>
-        <p>{course.audience}</p>
-      </div>
-      <div className="course-learning">
-        <span>What you&apos;ll learn</span>
-        <ul>
-          {course.topics.map((topic) => (
-            <li key={topic}>{topic}</li>
-          ))}
-        </ul>
-      </div>
-      <div className="course-outcome">
-        <span>Learning outcome</span>
-        <p>{course.outcome}</p>
-      </div>
-      <a href="#contact" className="cta-small">
-        Ask about this course <span aria-hidden="true">→</span>
-      </a>
-    </article>
-  );
-}
-
-export function Courses() {
-  return (
-    <section className="courses" id="courses">
+    <section className="courses section" id="courses">
       <div className="wrap">
-        <div className="section-head reveal">
-          <span className="kicker">コース — Courses</span>
-          <h2>Japanese Language Courses</h2>
+        <div className="section-heading centered">
+          <span className="eyebrow">FIND YOUR STARTING POINT</span>
+          <h2>
+            A small step today.
+            <br />
+            <span className="serif-accent">A whole new world tomorrow.</span>
+          </h2>
           <p>
-            Follow a clear learning path from foundational scripts and grammar
-            to intermediate reading, listening, and practical communication.
+            Build your Japanese, prepare for an exam, or get ready for what’s
+            next.
+            <br className="desktop-break" /> Your goals set the direction. We
+            help you find the path.
           </p>
         </div>
-        <div className="course-grid reveal">
-          {japaneseLanguageCourses.map((course) => (
-            <CourseCard key={course.level} course={course} />
+        <div
+          className="course-tabs"
+          role="tablist"
+          aria-label="Course categories"
+        >
+          {[
+            { id: "language", label: "Japanese language" },
+            { id: "preparation", label: "Exam & career preparation" },
+          ].map((item, index) => (
+            <button
+              type="button"
+              key={item.id}
+              ref={(el) => {
+                tabRefs.current[index] = el;
+              }}
+              role="tab"
+              id={`tab-${item.id}`}
+              aria-selected={tab === item.id}
+              aria-controls="course-panel"
+              tabIndex={tab === item.id ? 0 : -1}
+              onClick={() => setTab(item.id)}
+              onKeyDown={(event) => {
+                if (
+                  ["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)
+                ) {
+                  event.preventDefault();
+                  const nextIndex =
+                    event.key === "Home"
+                      ? 0
+                      : event.key === "End"
+                        ? 1
+                        : 1 - index;
+                  setTab(nextIndex === 0 ? "language" : "preparation");
+                  tabRefs.current[nextIndex]?.focus();
+                }
+              }}
+            >
+              {item.label}
+            </button>
           ))}
         </div>
-
-        <div className="preparation-block" id="preparation">
-          <div className="section-head reveal">
-            <span className="kicker">試験対策 — Focused study</span>
-            <h2>Preparation &amp; Japan Readiness</h2>
-            <p>
-              Targeted preparation is kept separate from the main language
-              pathway so students can choose support that matches their goal.
-            </p>
-          </div>
-          <div className="course-grid course-grid--preparation reveal">
-            {preparationCourses.map((course) => (
-              <CourseCard key={course.title} course={course} />
-            ))}
-          </div>
+        <div
+          className="course-grid"
+          id="course-panel"
+          role="tabpanel"
+          aria-labelledby={`tab-${tab}`}
+        >
+          {courses.map((course) => (
+            <article
+              className={`course-card ${course.level === "N4" ? "course-featured" : ""}`}
+              key={course.title}
+            >
+              <div className="course-card-top">
+                <span className="level-badge">{course.level}</span>
+                <Icon name="book" />
+              </div>
+              <span className="course-label">{course.label}</span>
+              <h3>{course.title}</h3>
+              <p>{course.description}</p>
+              <div className="course-tags">
+                {course.topics.slice(0, 3).map((topic) => (
+                  <span key={topic}>{topic}</span>
+                ))}
+              </div>
+              <button
+                className="course-detail-button"
+                onClick={() => showCourse(course)}
+              >
+                Explore course <span aria-hidden="true">+</span>
+              </button>
+            </article>
+          ))}
         </div>
+        <p className="courses-note">
+          <Icon name="chat" /> Not sure where you fit?{" "}
+          <a href="#contact">Let’s find your level together.</a>
+        </p>
       </div>
+      <dialog
+        className="course-dialog"
+        ref={dialog}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) dialog.current?.close();
+        }}
+        aria-labelledby="course-dialog-title"
+      >
+        <div className="dialog-inner">
+          <button
+            className="dialog-close"
+            aria-label="Close course details"
+            onClick={() => dialog.current?.close()}
+          >
+            <Icon name="close" />
+          </button>
+          {selected && (
+            <>
+              <span className="eyebrow">{selected.shortTitle}</span>
+              <h2 id="course-dialog-title">{selected.title}</h2>
+              <p>{selected.description}</p>
+              <h3>Who it’s for</h3>
+              <p>{selected.audience}</p>
+              <h3>What you’ll explore</h3>
+              <ul className="check-list">
+                {selected.topics.map((topic) => (
+                  <li key={topic}>
+                    <Icon name="check" />
+                    {topic}
+                  </li>
+                ))}
+              </ul>
+              <h3>Your next step</h3>
+              <p>{selected.outcome}</p>
+              <button
+                className="btn btn-primary"
+                onClick={() => {
+                  dialog.current?.close();
+                  onEnquire(selected.shortTitle);
+                }}
+              >
+                Enquire about this course
+              </button>
+              <small>
+                Contact us for current class availability, fees, and schedules.
+              </small>
+            </>
+          )}
+        </div>
+      </dialog>
     </section>
   );
 }

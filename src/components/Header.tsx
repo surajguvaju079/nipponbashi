@@ -1,8 +1,5 @@
-"use client";
-
 import Image from "next/image";
-import { useEffect, useState } from "react";
-
+import { Icon } from "./Icon";
 export function Header({
   isMenuOpen,
   mobileMenuToggle,
@@ -10,57 +7,64 @@ export function Header({
   isMenuOpen: boolean;
   mobileMenuToggle: () => void;
 }) {
-  const [isScrolled, setIsScrolled] = useState(false);
-
-  useEffect(() => {
-    const nav = document.getElementById("mainNav") as HTMLElement;
-    const handleScroll = () => {
-      if (window.scrollY > 40) {
-        nav.classList.add("solid");
-        setIsScrolled(true);
-      } else {
-        nav.classList.remove("solid");
-        setIsScrolled(false);
-      }
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const logoSrc = isScrolled ? "/logo.jpeg" : "/white_logo.png";
-
   return (
-    <header className="nav" id="mainNav">
-      <div className="nav-row">
-        <a href="#top" className="brand">
-          <Image
-            src={logoSrc}
-            alt="NipponBashi Japanese Language Institute"
-            className="header-logo"
-            width={120}
-            height={20}
-          />
-        </a>
-        <nav className="nav-links">
-          <a href="#philosophy">About</a>
-          <a href="#courses">Courses</a>
-          <a href="#preparation">Preparation</a>
-          <a href="#method">Why us</a>
-          <a href="#schedule">Classes</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <a href="#contact" className="nav-cta">Contact us</a>
-        <button
-          className="burger"
-          id="burgerBtn"
-          aria-label="Open menu"
-          aria-controls="mobileMenu"
-          aria-expanded={isMenuOpen}
-          onClick={mobileMenuToggle}
-        >
-          <span></span><span></span><span></span>
-        </button>
+    <>
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
+      <div className="topbar">
+        <div className="wrap topbar-inner">
+          <span>
+            <Icon name="pin" /> Pandubazaar, Suryabinayak, Bhaktapur
+          </span>
+          <div>
+            <a href="mailto:nipponbashi05@gmail.com">
+              <Icon name="mail" />
+              nipponbashi05@gmail.com
+            </a>
+            <a href="tel:+97715708096">
+              <Icon name="phone" />
+              01-5708096
+            </a>
+          </div>
+        </div>
       </div>
-    </header>
+      <header className="nav" id="mainNav">
+        <div className="wrap nav-row">
+          <a href="#top" className="brand" aria-label="NipponBashi home">
+            <Image
+              src="/logo.jpeg"
+              alt="NipponBashi Japanese Language Institute"
+              width={160}
+              height={77}
+              priority
+              className="header-logo"
+            />
+          </a>
+          <nav className="nav-links" aria-label="Main navigation">
+            <a href="#philosophy">About us</a>
+            <a href="#courses">Our courses</a>
+            <a href="#pathways">Japan pathways</a>
+            <a href="#method">Why NipponBashi</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <a href="#contact" className="btn btn-primary nav-cta">
+            Let’s talk Japan
+          </a>
+          <button
+            className="burger"
+            id="burgerBtn"
+            aria-label="Open menu"
+            aria-controls="mobileMenu"
+            aria-expanded={isMenuOpen}
+            onClick={mobileMenuToggle}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
+      </header>
+    </>
   );
 }
