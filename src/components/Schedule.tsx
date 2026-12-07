@@ -1,29 +1,28 @@
-"use client";
-
-export function Schedule() {
+import { Icon } from "./Icon";
+export function Schedule({
+  onEnquire,
+}: {
+  onEnquire: (topic: string) => void;
+}) {
   return (
     <section className="schedule" id="schedule">
-      <div className="wrap">
-        <div className="section-head reveal">
-          <span className="kicker">スケジュール — Class availability</span>
-          <h2>Find a class that matches your level</h2>
+      <div className="wrap schedule-inner">
+        <span className="schedule-icon">
+          <Icon name="clock" />
+        </span>
+        <div>
+          <span className="eyebrow">MAKE ROOM FOR YOUR NEXT CHAPTER</span>
+          <h2>A class that fits your next step.</h2>
           <p>
-            Class times and new intakes can change. Contact NipponBashi for the
-            current N5, N4, N3, and JLPT preparation schedule.
+            Ask about current intakes, class times, and the right level for you.
           </p>
         </div>
-        <div className="schedule-panel reveal">
-          <div>
-            <span className="schedule-label">Current timetable</span>
-            <h3>Confirm the latest intake before visiting</h3>
-            <p>
-              Tell us your current Japanese level and the course you are
-              interested in. The institute can confirm suitable available
-              classes directly.
-            </p>
-          </div>
-          <a href="#contact" className="btn btn-primary">Contact the institute</a>
-        </div>
+        <button
+          className="btn btn-primary"
+          onClick={() => onEnquire("Class schedule enquiry")}
+        >
+          Check class availability
+        </button>
       </div>
     </section>
   );

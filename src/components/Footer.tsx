@@ -1,37 +1,56 @@
 export function Footer() {
   return (
-    <footer>
+    <footer className="footer">
       <div className="wrap">
-        <div className="foot-top">
-          <div className="foot-brand">
-            <span className="brand-name">Nippon<b style={{ color: "var(--red)" }}>Bashi</b></span>
-            <p>Japanese language courses and JLPT preparation in Bhaktapur.</p>
+        <div className="footer-top">
+          <div className="footer-brand">
+            <a href="#top" aria-label="NipponBashi home">
+              Nippon<span>Bashi</span>
+              <span className="footer-brand-dot" />
+            </a>
+            <p>
+              A language. A connection. A new beginning.
+              <br />
+              Your bridge from Nepal to Japan.
+            </p>
+            <span className="footer-jp" lang="ja">
+              あなたの未来へ、一歩ずつ。
+            </span>
           </div>
-          <div className="foot-cols">
-            <div className="foot-col">
-              <h5>Learn</h5>
-              <a href="#courses">Courses</a>
-              <a href="#preparation">JLPT preparation</a>
-              <a href="#schedule">Class availability</a>
-            </div>
-            <div className="foot-col">
-              <h5>School</h5>
-              <a href="#philosophy">About us</a>
-              <a href="#method">Why learn with us</a>
-              <a href="#contact">Visit or contact</a>
-            </div>
-            <div className="foot-col">
-              <h5>Contact</h5>
-              <a href="tel:015708096">01-5708096</a>
-              <a href="tel:+9779841113804">9841113804</a>
-              <a href="mailto:nipponbashi05@gmail.com">Email the institute</a>
-            </div>
+          <div className="footer-col">
+            <h3>Start exploring</h3>
+            <a href="#philosophy">About NipponBashi</a>
+            <a href="#courses">Japanese courses</a>
+            <a href="#pathways">Japan pathways</a>
+            <a href="#method">Our approach</a>
+          </div>
+          <div className="footer-col">
+            <h3>We’re here to help</h3>
+            <a href="#schedule">Class availability</a>
+            <a href="#faq">Common questions</a>
+            <a href="#contact">Make an enquiry</a>
+            <a href="mailto:nipponbashi05@gmail.com">Email our team</a>
+          </div>
+          <div className="footer-col">
+            <h3>Find us in Bhaktapur</h3>
+            <p>
+              Pandubazaar, Suryabinayak
+              <br />
+              Near Everest Bank
+            </p>
+            <a href="tel:+97715708096">01-5708096</a>
+            <a href="tel:+9779841113804">9841113804</a>
           </div>
         </div>
-        <div className="foot-bottom">
-          <span>&copy; 2026 NipponBashi Japanese Language Institute.</span>
-          <span>Pandubazaar, Suryabinayak, Bhaktapur · Near Everest Bank</span>
-          <span><a href="mailto:nipponbashi05@gmail.com">nipponbashi05@gmail.com</a></span>
+        <div className="footer-bottom">
+          <span>
+            © {new Date().getFullYear()} NipponBashi Japanese Language
+            Institute.
+          </span>
+          <a href="#top">Back to top</a>
+          <span>
+            NEPAL <span className="footer-dot">·</span> JAPAN
+          </span>
         </div>
       </div>
     </footer>

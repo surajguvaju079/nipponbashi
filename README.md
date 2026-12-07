@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NipponBashi
 
-## Getting Started
+The NipponBashi Japanese Language Institute website, built with Next.js, React, TypeScript, and Tailwind CSS.
 
-First, run the development server:
+## Local development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. For a production preview:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+pnpm build
+pnpm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Run `pnpm typecheck` to check TypeScript.
 
-## Learn More
+## Content and interactions
 
-To learn more about Next.js, take a look at the following resources:
+- `src/data/courses.ts` contains course descriptions, curriculum details, and enquiry options.
+- `src/components/Pathways.tsx` contains study, SSW, TITP, and documentation enquiry content. Additional preparation routes are presented as enquiries; confirm availability with the institute before advertising them as active intakes.
+- `src/components/Contact.tsx` contains the existing address, phone numbers, and email address. Course and pathway buttons select the relevant enquiry topic automatically.
+- The enquiry form validates the visitor’s details and opens an email draft addressed to `nipponbashi05@gmail.com`. Visitors send it from their email app. The website does not store enquiries or send email through a server.
+- `src/components/Faq.tsx` contains the frequently asked questions. Fees, class times, and intake dates are confirmed directly with the institute.
+- `src/app/globals.css` defines the indigo, white, and vermilion design, responsive layouts, and reduced-motion support. Fonts are loaded from Google Fonts with system fallbacks.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The redesign follows the service coverage of the supplied [Hinode](https://hinode.com.np/), [IJLI](https://ijli.com.np/), [BJLI](https://www.bjli.edu.np/), and [Shin Jidai](https://shinjidai.com.np/) references with original NipponBashi copy. Other institutes’ credentials, testimonials, prices, and performance claims are not reused.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Photography
 
-## Deploy on Vercel
+Photographs are stored locally and served through Next.js image optimisation:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `public/images/kyoto.jpg`: [Kyoto photograph on Unsplash](https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e).
+- `public/images/japan.jpg`: [Mount Fuji and Chureito Pagoda image on Unsplash](https://images.unsplash.com/photo-1528164344705-47542687000d).
